@@ -587,7 +587,9 @@ window.MidiPiano = (() => {
   let pointerNotes = new Set();
 
   function handlePointerNoteOn(noteNumber) {
-    if (pointerNotes.has(noteNumber)) return;
+    if (pointerNotes.has(noteNumber)) {
+      handlePointerNoteOff(noteNumber);
+    }
     pointerNotes.add(noteNumber);
     const velocity = 80;
     if (isRecording) {
