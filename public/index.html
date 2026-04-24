@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIDI Multi Piano</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Join Overlay -->
+  <div id="join-overlay">
+    <div class="join-card">
+      <h2>MIDI Multi Piano</h2>
+      <p>닉네임을 입력하고 합주를 시작하세요</p>
+      <input type="text" id="nickname-input" placeholder="닉네임" maxlength="20" autofocus>
+      <button id="join-btn">입장</button>
+    </div>
+  </div>
+
+  <!-- Share Bar -->
+  <div id="share-bar" style="display:none">
+    <span id="connection-status"></span>
+    <span>Room: <strong id="room-id-display"></strong></span>
+    <button id="copy-link-btn">Copy Link</button>
+    <div id="user-list"></div>
+  </div>
+
+  <div id="status-bar">
+    <span id="midi-status">MIDI: 감지 중...</span>
+    <select id="device-select">
+      <option value="">-- MIDI --</option>
+    </select>
+    <div id="metronome-controls">
+      <button id="btn-metro" title="메트로놈 ON/OFF">METRO</button>
+      <label class="bpm-label">BPM
+        <input type="number" id="bpm-input" min="40" max="240" value="120">
+      </label>
+      <select id="time-sig">
+        <option value="2">2/4</option>
+        <option value="3">3/4</option>
+        <option value="4" selected>4/4</option>
+        <option value="6">6/8</option>
+      </select>
+      <div id="beat-indicators"></div>
+    </div>
+    <div id="volume-controls">
+      <label class="vol-label" title="피아노 볼륨">Piano
+        <input type="range" id="vol-piano" min="0" max="100" value="80">
+      </label>
+      <label class="vol-label" title="메트로놈 볼륨">Metro
+        <input type="range" id="vol-metro" min="0" max="100" value="30">
+      </label>
+    </div>
+    <div id="rec-controls">
+      <button id="btn-rec" title="녹음">REC</button>
+      <button id="btn-play" title="재생">PLAY</button>
+      <button id="btn-stop" title="정지" disabled>STOP</button>
+      <button id="btn-download" title="JSON 다운로드">SAVE</button>
+      <label id="btn-upload" title="JSON 불러오기">
+        LOAD
+        <input type="file" id="file-input" accept=".json" hidden>
+      </label>
+    </div>
+  </div>
+  <canvas id="waterfall"></canvas>
+  <div id="piano"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+  <script src="multiplayer.js"></script>
+</body>
+</html>
